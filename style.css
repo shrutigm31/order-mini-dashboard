@@ -1,0 +1,157 @@
+/* ===== GLOBAL ===== */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.section {
+  display: none;
+  min-height: 100vh;
+  padding-top: 80px;
+  /* navbar offset */
+}
+
+.section.active {
+  display: block;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  background: url('..hero.jpg') center/cover no-repeat;
+}
+
+.hero .overlay {
+  background: rgba(0, 0, 0, 0.6);
+  min-height: 100vh;
+  margin-top: -10vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 200px;
+  color: #fff;
+}
+
+/* ===== TABLE ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table tr {
+  transition: transform 0.3s ease;
+}
+
+table tr:hover {
+  transform: scale(1.01);
+}
+
+/* Mobile scroll for table */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* ===== ORDERS SECTION ===== */
+#orders {
+  background-image: url("bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  width: 100%;
+  min-height: 100vh;
+
+  padding: 80px 15px 40px;
+  box-sizing: border-box;
+
+  overflow-x: hidden;
+}
+
+/* ===== ABOUT ===== */
+#about {
+  background-image: url('about.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* ===== LOGIN ===== */
+#login {
+  background-image: url('login.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ===================================================
+   RESPONSIVE BREAKPOINTS
+=================================================== */
+
+/* 📱 Mobile devices (max-width: 576px) */
+@media (max-width: 576px) {
+  .hero .overlay h1 {
+    font-size: 26px;
+  }
+
+  .hero .overlay p {
+    font-size: 14px;
+  }
+
+  table {
+    font-size: 13px;
+  }
+
+  #login>div {
+    width: 100%;
+  }
+}
+
+/* 📱📲 Tablets (max-width: 768px) */
+@media (max-width: 768px) {
+  .hero .overlay h1 {
+    font-size: 32px;
+  }
+
+  .hero .overlay p {
+    font-size: 16px;
+  }
+
+  .section {
+    padding-top: 90px;
+  }
+}
+
+/* 💻 Laptops (max-width: 992px) */
+@media (max-width: 992px) {
+  .hero .overlay h1 {
+    font-size: 38px;
+  }
+
+  .hero .overlay p {
+    font-size: 18px;
+  }
+}
+
+/* 🖥 Large screens (min-width: 1200px) */
+@media (min-width: 1200px) {
+  .hero .overlay h1 {
+    font-size: 48px;
+  }
+
+  .hero .overlay p {
+    font-size: 20px;
+  }
+}

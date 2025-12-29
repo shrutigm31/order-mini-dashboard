@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Orders Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="#">OrderTrack</a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" onclick="showSection('home')"><i class="fa fa-home"></i>
+              Home</a></li>
+          <li class="nav-item"><a class="nav-link" onclick="showSection('orders')"><i class="fa fa-list"></i> Orders</a>
+          </li>
+          <li class="nav-item"><a class="nav-link" onclick="showSection('about')"><i class="fa fa-circle-info"></i>
+              About</a></li>
+          <li class="nav-item"><a class="nav-link" onclick="showSection('login')"><i class="fa fa-user"></i> Login</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- HOME SECTION -->
+  <section id="home" class="section active hero" style="
+  min-height: calc(100vh - 70px);
+  margin-bottom: 0;
+  padding-bottom: 0;
+  width:100%;
+">
+    <div class="overlay" style="
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  ">
+      <h1 style="
+      font-size:clamp(26px, 5vw, 48px);
+      margin-bottom:10px;
+    ">
+        Manage Orders, Master Growth
+      </h1>
+
+      <p style="
+      font-size:clamp(14px, 2.5vw, 20px);
+      max-width:600px;
+    ">
+        A powerful yet simple platform to stay on top of every order
+      </p>
+    </div>
+  </section>
+
+  <!-- ORDERS SECTION -->
+  <section id="orders" class="section" style="
+  padding:80px 15px 40px;
+  width:100%;
+">
+
+    <div class="container-fluid">
+
+      <h2 class="mb-3" style="
+      color:white;
+      font-size:clamp(22px, 4vw, 32px);
+    ">
+        Orders Dashboard
+      </h2>
+
+      <!-- Filters -->
+      <div style="
+      display:flex;
+      flex-wrap:wrap;
+      gap:15px;
+      margin-bottom:20px;
+    ">
+        <div style="flex:1 1 220px;">
+          <input type="text" id="searchInput" class="form-control" placeholder="Search by customer name">
+        </div>
+
+        <div style="flex:1 1 180px;">
+          <select id="statusFilter" class="form-select">
+            <option value="">All Status</option>
+            <option>Pending</option>
+            <option>Shipped</option>
+            <option>Cancelled</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Responsive Table -->
+      <div class="table-wrapper">
+        <table class="table table-hover shadow">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTable"></tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="about" class="section mt-5 pt-5">
+
+    <div style="
+    background: rgba(166, 165, 165, 0.85);
+    padding: 30px;
+    padding-top: 50px;
+    border-radius: 12px;
+    max-width: 900px;
+    margin: auto;
+    margin-top: 80px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  ">
+
+      <h2 style="
+      text-align: center;
+      font-family: 'Poppins', Arial, sans-serif;
+      color: #c81d1d;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 20px;
+    ">
+        ABOUT US
+      </h2>
+
+      <p style="
+      font-family: 'Roboto', Arial, sans-serif;
+      color: #374151;
+      font-size: 16px;
+      line-height: 1.8;
+    ">
+        We built this Orders Dashboard to make order management simple, smart, and stress-free.
+        From tracking customer purchases to monitoring order statuses, our platform brings all
+        essential information into one clear and organized view.
+
+        Designed with a clean interface and smooth user experience, the dashboard helps users
+        focus on what matters most—data, clarity, and control. Whether you're managing a few
+        orders or many, this system keeps everything transparent and accessible.
+
+        Our goal is to transform raw order data into meaningful insights through an elegant
+        and efficient web experience.
+      </p>
+
+    </div>
+  </section>
+
+
+
+  <!-- Login Section -->
+  <section id="login" class="section mt-0  pt-0">
+
+    <!-- Login Box -->
+    <div style="
+        background: rgba(255,255,255,0.92);
+        padding: 35px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        width: 100%;
+        max-width: 420px;
+    ">
+
+      <h2 style="
+          text-align:center;
+          margin-bottom:25px;
+          font-weight:600;
+          color:#333;
+      ">Login</h2>
+
+      <form>
+
+        <input class="form-control mb-3" placeholder="Email" style="
+            padding:12px;
+            font-size:15px;
+        ">
+
+        <input type="password" class="form-control mb-3" placeholder="Password" style="
+            padding:12px;
+            font-size:15px;
+        ">
+
+        <!-- Login Button -->
+        <button type="button" class="btn w-100" style="
+            padding:12px;
+            font-size:16px;
+            font-weight:500;
+            background:#0d6efd;
+            color:white;
+            border:none;
+            transition: 0.3s;
+        " onmouseover="this.style.background='#084298'" onmouseout="this.style.background='#0d6efd'">
+          Login
+        </button>
+
+        <!-- Sign In Button -->
+        <button type="button" class="btn w-100 mt-3" style="
+            padding:12px;
+            font-size:16px;
+            font-weight:500;
+            background:#198754;
+            color:white;
+            border:none;
+            transition: 0.3s;
+        " onmouseover="this.style.background='#146c43'" onmouseout="this.style.background='#198754'">
+          Sign In
+        </button>
+
+      </form>
+
+    </div>
+
+  </section>
+
+  <footer style="
+  background:#111827;
+  color:#e5e7eb;
+  padding:40px 20px 20px;
+  font-family:Arial, sans-serif;
+  width:100%;
+">
+
+    <div style="
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:30px;
+  ">
+
+      <!-- Brand -->
+      <div style="flex:1 1 250px; min-width:250px;">
+        <h3 style="
+        color:#facc15;
+        margin-bottom:15px;
+        font-weight:700;
+      ">
+          General Logic
+        </h3>
+
+        <p style="
+        font-size:14px;
+        line-height:1.7;
+        color:#d1d5db;
+      ">
+          A modern Orders Dashboard designed to simplify order tracking,
+          improve clarity, and support smart business decisions.
+        </p>
+      </div>
+
+      <!-- Quick Links + Social Media -->
+      <div style="flex:1 1 180px; min-width:180px;">
+        <h4 style="
+        margin-bottom:15px;
+        color:#f9fafb;
+      ">
+          Quick Links
+        </h4>
+
+        <ul style="list-style:none; padding:0; margin:0;">
+          <li style="margin-bottom:8px;">
+            <a onclick="showSection('home')" style="
+            color:#9ca3af;
+            text-decoration:none;
+            cursor:pointer;
+          ">Home</a>
+          </li>
+          <li style="margin-bottom:8px;">
+            <a onclick="showSection('orders')" style="
+            color:#9ca3af;
+            text-decoration:none;
+            cursor:pointer;
+          ">Orders</a>
+          </li>
+          <li style="margin-bottom:8px;">
+            <a onclick="showSection('about')" style="
+            color:#9ca3af;
+            text-decoration:none;
+            cursor:pointer;
+          ">About</a>
+          </li>
+          <li style="margin-bottom:15px;">
+            <a onclick="showSection('login')" style="
+            color:#9ca3af;
+            text-decoration:none;
+            cursor:pointer;
+          ">Login</a>
+          </li>
+        </ul>
+
+        <!-- Social Media Icons -->
+        <div style="display:flex; gap:15px; margin-top:10px;">
+          <a href="#" style="
+          color:#9ca3af;
+          font-size:18px;
+          transition:0.3s;
+        " onmouseover="this.style.color='#1877F2'" onmouseout="this.style.color='#9ca3af'">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+
+          <a href="#" style="
+          color:#9ca3af;
+          font-size:18px;
+          transition:0.3s;
+        " onmouseover="this.style.color='#1DA1F2'" onmouseout="this.style.color='#9ca3af'">
+            <i class="fab fa-twitter"></i>
+          </a>
+
+          <a href="#" style="
+          color:#9ca3af;
+          font-size:18px;
+          transition:0.3s;
+        " onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='#9ca3af'">
+            <i class="fab fa-instagram"></i>
+          </a>
+
+          <a href="#" style="
+          color:#9ca3af;
+          font-size:18px;
+          transition:0.3s;
+        " onmouseover="this.style.color='#0A66C2'" onmouseout="this.style.color='#9ca3af'">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div style="flex:1 1 200px; min-width:200px;">
+        <h4 style="
+        margin-bottom:15px;
+        color:#f9fafb;
+      ">
+          Contact
+        </h4>
+
+        <p style="font-size:14px; color:#d1d5db; margin-bottom:8px;">
+          📧 support@generallogic.com
+        </p>
+
+        <p style="font-size:14px; color:#d1d5db;">
+          📞 +91 98765 43210
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Bottom Bar -->
+    <div style="
+    text-align:center;
+    margin-top:30px;
+    padding-top:15px;
+    border-top:1px solid #374151;
+    font-size:13px;
+    color:#9ca3af;
+  ">
+      © 2025 General Logic. All Rights Reserved.
+    </div>
+
+  </footer>
+
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
